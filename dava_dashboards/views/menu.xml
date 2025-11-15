@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action that points the top-level menu to our redirect controller -->
+    <record id="action_dava_redirect" model="ir.actions.act_url">
+        <field name="name">Dava: Open</field>
+        <!-- Always point to the login page with a redirect back to our controller
+             so clicking the app forces credential entry and then returns to
+             `/dava_dashboards/redirect` where the role-specific redirect is
+             computed. -->
+            <field name="url">/dava_dashboards/force_login</field>
+        <field name="target">self</field>
+    </record>
+
+    <!-- Top-level menu so the module shows in the App Switcher; clicking opens redirect URL -->
+    <record id="menu_dava_root" model="ir.ui.menu">
+        <field name="name">Dava</field>
+        <field name="sequence">10</field>
+        <field name="action" ref="action_dava_redirect"/>
+    </record>
+</odoo>

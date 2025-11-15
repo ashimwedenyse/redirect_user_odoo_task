@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dashboard_default" name="Default Dashboard">
+        <t t-call="web.layout">
+            <div class="dashboard">
+                <h1>Welcome to Your Dashboard</h1>
+                <p>This is the default dashboard. Customize it as needed.</p>
+                <!-- Add widgets here -->
+            </div>
+        </t>
+    </template>
+
+    <template id="dashboard_sales" name="Sales Dashboard">
+        <t t-call="web.layout">
+            <div class="dashboard">
+                <h1>Sales Dashboard</h1>
+                <p>Key metrics and tasks for sales team.</p>
+                <!-- Add sales-specific widgets -->
+            </div>
+        </t>
+    </template>
+
+    <template id="dashboard_hr" name="HR Dashboard">
+        <t t-call="web.layout">
+            <div class="dashboard">
+                <h1>HR Dashboard</h1>
+                <p>Human resources overview and pending tasks.</p>
+                <!-- Add HR-specific widgets -->
+            </div>
+        </t>
+    </template>
+</odoo>

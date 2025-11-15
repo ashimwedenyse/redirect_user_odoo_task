@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="page_real_estate">
+		<t t-name="dava_dashboards.page_real_estate">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>Real Estate Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — Real Estate dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+							<li>
+								<strong>Properties:</strong>
+								<t t-if="properties_action">
+									<a t-att-href="'/web#action=%s' % properties_action"><t t-esc="properties_count"/></a>
+								</t>
+								<t t-if="not properties_action and properties_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % properties_model"><t t-esc="properties_count"/></a>
+								</t>
+								<t t-if="not properties_action and not properties_model">
+									<t t-esc="properties_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Offers:</strong>
+								<t t-if="offers_action">
+									<a t-att-href="'/web#action=%s' % offers_action"><t t-esc="offers_count"/></a>
+								</t>
+								<t t-if="not offers_action and offers_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % offers_model"><t t-esc="offers_count"/></a>
+								</t>
+								<t t-if="not offers_action and not offers_model">
+									<t t-esc="offers_count"/>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="o_dashboard_panels">
+					<div class="o_dashboard_recent">
+						<h3>Recent Records</h3>
+						<t t-if="properties_recent">
+							<table class="table table-sm">
+								<tbody>
+								<t t-foreach="properties_recent" t-as="r">
+									<tr>
+										<td><a t-att-href="r['url']" t-esc="r['name']"/></td>
+									</tr>
+								</t>
+								</tbody>
+							</table>
+						</t>
+					</div>
+					<div class="o_dashboard_actions">
+						<h3>Quick Actions</h3>
+						<t t-if="properties_create_url">
+							<a t-att-href="properties_create_url" class="btn btn-primary">Create Property</a>
+						</t>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+
+	<template id="page_crm">
+		<t t-name="dava_dashboards.page_crm">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>CRM Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — Your personal CRM dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Open Leads:</strong>
+								<t t-esc="user_leads_count"/>
+							</li>
+							<li>
+								<strong>Pipeline Value:</strong>
+								$<t t-esc="'{:.2f}'.format(user_pipeline_value)"/>
+							</li>
+							<li>
+								<strong>Overdue Tasks:</strong>
+								<t t-esc="overdue_tasks_count"/>
+							</li>
+							<li>
+								<strong>Meetings Today:</strong>
+								<t t-esc="meetings_today_count"/>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="o_dashboard_panels">
+					<div class="o_dashboard_recent">
+						<h3>Your Recent Leads</h3>
+						<t t-if="leads_recent">
+							<table class="table table-sm">
+								<tbody>
+								<t t-foreach="leads_recent" t-as="r">
+									<tr>
+										<td><a t-att-href="r['url']" t-esc="r['name']"/></td>
+									</tr>
+								</t>
+								</tbody>
+							</table>
+						</t>
+					</div>
+					<div class="o_dashboard_actions">
+						<h3>Quick Actions</h3>
+						<t t-if="leads_create_url">
+							<a t-att-href="leads_create_url" class="btn btn-primary">Create Lead</a>
+						</t>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+	<template id="page_sales">
+		<t t-name="dava_dashboards.page_sales">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>Sales Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — Sales dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Sales Orders:</strong>
+								<t t-if="sale_orders_action">
+									<a t-att-href="'/web#action=%s' % sale_orders_action"><t t-esc="sale_orders_count"/></a>
+								</t>
+								<t t-if="not sale_orders_action and sale_orders_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % sale_orders_model"><t t-esc="sale_orders_count"/></a>
+								</t>
+								<t t-if="not sale_orders_action and not sale_orders_model">
+									<t t-esc="sale_orders_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Leads:</strong>
+								<t t-if="leads_action">
+									<a t-att-href="'/web#action=%s' % leads_action"><t t-esc="leads_count"/></a>
+								</t>
+								<t t-if="not leads_action and leads_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % leads_model"><t t-esc="leads_count"/></a>
+								</t>
+								<t t-if="not leads_action and not leads_model">
+									<t t-esc="leads_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+				<div class="o_dashboard_panels">
+					<div class="o_dashboard_recent">
+						<h3>Recent Sales Orders</h3>
+						<t t-if="sale_orders_recent">
+							<table class="table table-sm">
+								<tbody>
+								<t t-foreach="sale_orders_recent" t-as="r">
+									<tr>
+										<td><a t-att-href="r['url']" t-esc="r['name']"/></td>
+									</tr>
+								</t>
+								</tbody>
+							</table>
+						</t>
+					</div>
+					<div class="o_dashboard_actions">
+						<h3>Quick Actions</h3>
+						<t t-if="sale_orders_create_url">
+							<a t-att-href="sale_orders_create_url" class="btn btn-primary">Create Sales Order</a>
+						</t>
+					</div>
+				</div>
+		</t>
+	</template>
+
+
+	<template id="page_hr">
+		<t t-name="dava_dashboards.page_hr">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>HR Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — HR dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+	<template id="page_website">
+		<t t-name="dava_dashboards.page_website">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>Website Analytics Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — Website analytics dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+	<template id="page_manager">
+		<t t-name="dava_dashboards.page_manager">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>Manager Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — Manager dashboard.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+							<li>
+								<strong>Properties (real_estate):</strong>
+								<t t-if="properties_action">
+									<a t-att-href="'/web#action=%s' % properties_action"><t t-esc="properties_count"/></a>
+								</t>
+								<t t-if="not properties_action and properties_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % properties_model"><t t-esc="properties_count"/></a>
+								</t>
+								<t t-if="not properties_action and not properties_model">
+									<t t-esc="properties_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Offers:</strong>
+								<t t-if="offers_action">
+									<a t-att-href="'/web#action=%s' % offers_action"><t t-esc="offers_count"/></a>
+								</t>
+								<t t-if="not offers_action and offers_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % offers_model"><t t-esc="offers_count"/></a>
+								</t>
+								<t t-if="not offers_action and not offers_model">
+									<t t-esc="offers_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Leads (CRM):</strong>
+								<t t-if="leads_action">
+									<a t-att-href="'/web#action=%s' % leads_action"><t t-esc="leads_count"/></a>
+								</t>
+								<t t-if="not leads_action and leads_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % leads_model"><t t-esc="leads_count"/></a>
+								</t>
+								<t t-if="not leads_action and not leads_model">
+									<t t-esc="leads_count"/>
+								</t>
+							</li>
+							<li>
+								<strong>Sales Orders:</strong>
+								<t t-if="sale_orders_action">
+									<a t-att-href="'/web#action=%s' % sale_orders_action"><t t-esc="sale_orders_count"/></a>
+								</t>
+								<t t-if="not sale_orders_action and sale_orders_model">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % sale_orders_model"><t t-esc="sale_orders_count"/></a>
+								</t>
+								<t t-if="not sale_orders_action and not sale_orders_model">
+									<t t-esc="sale_orders_count"/>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+	<template id="page_default">
+		<t t-name="dava_dashboards.page_default">
+			<div class="o_app o_view_manager_full">
+				<div class="o_content container">
+					<h1>General Dashboard</h1>
+					<p>Welcome <t t-esc="request.env.user.name"/> — general dashboard for default users.</p>
+					<div class="o_dashboard_stats">
+						<ul>
+							<li>
+								<strong>Users:</strong>
+								<t t-if="users_action">
+									<a t-att-href="'/web#action=%s' % users_action"><t t-esc="users_count"/></a>
+								</t>
+								<t t-if="not users_action">
+									<a t-att-href="'/web#model=%s&amp;view_type=list' % users_model"><t t-esc="users_count"/></a>
+								</t>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+
+</odoo>

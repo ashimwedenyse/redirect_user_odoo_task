@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action: open a safe fallback model (res.partner) used as CRM dashboard target
+         We use `res.partner` (core model) to avoid failing module install if CRM is not
+         installed. If you have CRM installed and prefer to target `crm.lead`, edit this
+         record to set `res_model` to `crm.lead` and add 'crm' to the manifest depends.
+    -->
+    <record id="action_dava_crm" model="ir.actions.act_window">
+        <field name="name">Dava: CRM (Contacts fallback)</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Fallback contacts view used when CRM is not installed.</p>
+        </field>
+    </record>
+
+</odoo>
