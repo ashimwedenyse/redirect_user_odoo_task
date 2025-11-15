@@ -239,3 +239,4 @@ echo "=== PostgreSQL ===" && sudo systemctl status postgresql --no-pager | head 
 ---
 
 Created: November 13, 2025
+# redirect_user_odoo_tas
